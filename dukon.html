@@ -124,6 +124,25 @@ nav .btn{padding:10px 20px;font-size:15px}
 .price ul{margin:0 0 24px;padding:0;list-style:none;display:grid;gap:9px}
 .price li{position:relative;padding-left:26px;font-size:15px;color:var(--ink-2)}
 .price li::before{content:"✓";position:absolute;left:0;color:var(--acc);font-weight:800}
+.period{display:inline-flex;background:var(--plane-2);border:1px solid var(--line);border-radius:999px;padding:4px;margin-bottom:18px}
+.period input{position:absolute;opacity:0;pointer-events:none}
+.period label{padding:7px 16px;border-radius:999px;font-weight:700;font-size:14px;cursor:pointer;color:var(--ink-2)}
+.period label b{color:var(--acc);font-weight:800}
+#per-m:checked~.pm-l,#per-y:checked~.py-l{background:var(--plane);color:var(--ink);box-shadow:var(--shadow)}
+.pr-y{display:none}
+.price:has(#per-y:checked) .pr-m{display:none}
+.price:has(#per-y:checked) .pr-y{display:block}
+.term--free span:last-child{color:var(--acc)}
+.feat{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-top:28px}
+.feat details{background:var(--plane);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px}
+.feat summary{font-weight:800;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:10px}
+.feat summary::-webkit-details-marker{display:none}
+.feat summary::after{content:"+";color:var(--acc);font-weight:800}
+.feat details[open] summary::after{content:"−"}
+.feat ul{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:7px}
+.feat li{position:relative;padding-left:24px;font-size:14.5px;color:var(--ink-2)}
+.feat li::before{content:"✓";position:absolute;left:0;color:var(--acc);font-weight:800}
+.feat .new{font-size:11px;font-weight:800;color:var(--acc);border:1px solid var(--acc-line);border-radius:999px;padding:1px 7px;margin-left:6px;vertical-align:1px}
 
 table{width:100%;border-collapse:collapse;font-size:15px}
 th,td{padding:13px 10px;text-align:left;border-bottom:1px solid var(--night-line)}
@@ -308,6 +327,68 @@ footer a:hover{color:#fff}
   </div>
 </section>
 
+<!-- ── ПОЛНЫЙ СПИСОК ─────────────────────────────────────────────────────── -->
+<section class="tint" id="spisok">
+  <div class="wrap">
+    <p class="eyebrow">Полный список</p>
+    <h2>Что умеет Дӯкон — по разделам</h2>
+    <p class="lead">Всё ниже входит в одну цену за точку. Нажмите на раздел, чтобы раскрыть.</p>
+    <div class="feat">
+      <details open><summary>Касса и продажи</summary><ul>
+        <li>Работает без интернета на ноутбуке, планшете или телефоне</li>
+        <li>Сканер штрихкодов USB или камерой Android-телефона</li>
+        <li>Весовой товар: кг, граммы, литры</li>
+        <li>Наличные, карта, перевод или в долг — можно с частичной оплатой</li>
+        <li>QR оплаты с уже вписанной суммой чека</li>
+        <li>Скидка на позицию и на чек — с подтверждением старшего по PIN</li>
+        <li>Отложенные чеки и возвраты</li>
+        <li>Экран покупателя: состав чека, сумма и баллы</li>
+        <li>Чек на термопринтер 58 мм, счёт и накладная на A4</li>
+        <li>Чек покупателю в WhatsApp или Telegram<span class="new">новое</span></li>
+        <li>Проверка возраста на сигареты и алкоголь</li>
+      </ul></details>
+      <details open><summary>Склад</summary><ul>
+        <li>Приход, списание, инвентаризация с недостачей в сомони</li>
+        <li>Перемещения между точками и остатки по каждой точке</li>
+        <li>Партии со сроками годности, экран «что истекает»</li>
+        <li>Список «заканчивается» и история приходов</li>
+        <li>Загрузка каталога из 1С, МоегоСклада или Excel (CSV)</li>
+        <li>Товары с фото тетради или накладной поставщика</li>
+        <li>Ценники на A4 со штрихкодом<span class="new">новое</span></li>
+        <li>Комплекты: товар списывает свои составные части</li>
+      </ul></details>
+      <details open><summary>Клиенты и долги</summary><ul>
+        <li>База клиентов и история покупок</li>
+        <li>Насия: долг, погашение частями, просроченные</li>
+        <li>Напоминание о долге в WhatsApp, Telegram или СМС<span class="new">новое</span></li>
+        <li>Баллы лояльности и перенос баллов из прежней программы</li>
+        <li>Предоплата: деньги сейчас, товар потом</li>
+        <li>Поздравление с днём рождения и приглашение давним покупателям — с их согласия<span class="new">новое</span></li>
+      </ul></details>
+      <details><summary>Финансы</summary><ul>
+        <li>Смены, Z-отчёт, подсчёт наличных по купюрам</li>
+        <li>Расходы, внесения и изъятия из кассы</li>
+        <li>Комиссия банка по карте и переводу</li>
+        <li>Прибыль за месяц с постоянными расходами</li>
+        <li>Точка безубыточности и план выручки</li>
+        <li>Долги поставщикам: приход в долг и оплата<span class="new">новое</span></li>
+      </ul></details>
+      <details><summary>Отчёты</summary><ul>
+        <li>По дням, товарам, продавцам, точкам и способам оплаты</li>
+        <li>ABC-анализ, неликвиды, стоимость остатка</li>
+        <li>«Требует внимания» на главной: изъятия, расхождения, сроки, долги</li>
+        <li>Выгрузка в CSV — всегда бесплатно</li>
+      </ul></details>
+      <details><summary>Персонал и доступ</summary><ul>
+        <li>Роли: владелец, управляющий, кассир</li>
+        <li>PIN сотрудников, пауза после пяти неверных попыток</li>
+        <li>Журнал действий: удаления, скидки, правки цен, возвраты, изъятия</li>
+        <li>Интерфейс на таджикском, русском и английском</li>
+      </ul></details>
+    </div>
+  </div>
+</section>
+
 <!-- ── ЦЕНА ──────────────────────────────────────────────────────────────── -->
 <section id="cena">
   <div class="wrap">
@@ -318,13 +399,21 @@ footer a:hover{color:#fff}
       обычно и ломается бюджет магазина.</p>
 
     <div class="price">
-      <div class="pr">179 <small>смн / мес</small></div>
-      <p class="sub">Все функции из списка выше, без деления на тарифы. Оплата в сомони.</p>
+      <div class="period" role="radiogroup" aria-label="Период оплаты">
+        <input type="radio" name="per" id="per-m" checked>
+        <input type="radio" name="per" id="per-y">
+        <label class="pm-l" for="per-m">В месяц</label>
+        <label class="py-l" for="per-y">За год <b>−17%</b></label>
+      </div>
+      <div class="pr pr-m">179 <small>смн / мес</small></div>
+      <div class="pr pr-y">149 <small>смн / мес · 1 790 смн за год</small></div>
+      <p class="sub">Все функции из списка ниже, без деления на тарифы. Оплата в сомони.</p>
 
       <div class="terms">
         <div class="term"><span>За квартал</span><span>479 смн · 160 в месяц</span></div>
         <div class="term"><span>За год</span><span>1 790 смн · 149 в месяц</span></div>
-        <div class="term"><span>Запуск под ключ, по желанию</span><span>1 500 смн разово</span></div>
+        <div class="term term--free"><span>Запуск самостоятельно — инструкция внутри</span><span>бесплатно</span></div>
+        <div class="term"><span>Перенос из 1С / МоегоСклада и обучение продавцов под ключ, по желанию</span><span>1 500 смн разово</span></div>
         <div class="term"><span>Сеть из нескольких точек</span><span>по договорённости</span></div>
       </div>
 
@@ -341,8 +430,8 @@ footer a:hover{color:#fff}
     </div>
 
     <p class="lead" style="margin-top:26px">Запуск можно сделать и самому — приложение
-      рассчитано на это, инструкция внутри. Платный запуск нужен, если хотите, чтобы каталог
-      перенесли, QR настроили и продавцов обучили за вас.</p>
+      рассчитано на это, инструкция внутри. Платный запуск — это работа за вас: перенести каталог
+      из 1С, МоегоСклада или Excel, настроить QR оплаты и обучить продавцов.</p>
   </div>
 </section>
 
@@ -364,7 +453,7 @@ footer a:hover{color:#fff}
         <tr><td>Число чеков в месяц</td><td>бывает ограничено тарифом</td><td><b>без ограничений</b></td></tr>
         <tr><td>Каждый продавец</td><td>дороже тариф</td><td><b>без доплаты</b></td></tr>
         <tr><td>Выгрузить свои данные</td><td>часто только на платном тарифе</td><td><b>всегда бесплатно</b></td></tr>
-        <tr><td>Плата за запуск</td><td>бывает несколько тысяч</td><td><b>самому — бесплатно, под ключ — 1 500 смн</b></td></tr>
+        <tr><td>Плата за запуск</td><td>бывает несколько тысяч</td><td><b>самому — бесплатно; перенос из 1С и обучение под ключ — 1 500 смн</b></td></tr>
       </table>
     </div>
   </div>
